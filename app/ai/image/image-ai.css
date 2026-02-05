@@ -1,0 +1,223 @@
+/* app/ai/image/image-ai.css */
+.image-ai-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f7fa 50%, #e3f2fd 100%);
+  color: #1e293b;
+  padding: 2rem;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.image-content {
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.image-header {
+  margin-bottom: 3rem;
+}
+
+.image-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.image-subtitle {
+  font-size: 1.1rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Input Section */
+.prompt-input {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid rgba(6, 182, 212, 0.2);
+  border-radius: 20px;
+  font-size: 1rem;
+  color: #1e293b;
+  background: white;
+  transition: all 0.3s ease;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.1);
+}
+
+.prompt-input:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
+.prompt-input::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.generate-button {
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, #22c55e 0%, #0d9488 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+  min-width: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.generate-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.generate-button:hover::before {
+  left: 100%;
+}
+
+.generate-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.4);
+}
+
+.generate-button:disabled {
+  background: linear-gradient(135deg, #94a3b8, #64748b);
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Error Message */
+.image-error {
+  color: #ef4444;
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  display: inline-block;
+  border: 1px solid #fca5a5;
+  font-weight: 500;
+}
+
+/* Image Display */
+.image-display {
+  margin-top: 3rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.generated-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(6, 182, 212, 0.2);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  transition: all 0.3s ease;
+}
+
+.generated-image:hover {
+  transform: scale(1.01);
+  box-shadow: 0 30px 80px rgba(6, 182, 212, 0.3);
+}
+
+/* Loading State */
+.loading-container {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(6, 182, 212, 0.1);
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Image Info */
+.image-info {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.05), rgba(6, 182, 212, 0.05));
+  border-radius: 20px;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border: 1px solid rgba(6, 182, 212, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .image-ai-container {
+    padding: 1rem;
+  }
+  
+  .image-title {
+    font-size: 2rem;
+  }
+  
+  .image-subtitle {
+    font-size: 1rem;
+  }
+  
+  .prompt-input {
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  
+  .generate-button {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+  }
+  
+  .generated-image {
+    border-radius: 16px;
+  }
+}
